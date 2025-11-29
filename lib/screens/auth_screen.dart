@@ -52,8 +52,15 @@ class _AuthScreenState extends State<AuthScreen> {
       ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
           content: Text(e.message ?? 'An error occurred. Please try again.'),
           backgroundColor: Theme.of(context).colorScheme.error,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
+            ),
+          ),
         ),
       );
     }
@@ -86,7 +93,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(
-                          height: 50,
+                          height: 70,
                           child: TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Email Adress',
@@ -102,7 +109,8 @@ class _AuthScreenState extends State<AuthScreen> {
                             validator: (value) {
                               if (value == null ||
                                   value.trim().isEmpty ||
-                                  !value.contains('@')) {
+                                  !value.contains('@') ||
+                                  !value.contains('.')) {
                                 return 'Enter a valid Email adress';
                               }
                               return null;
@@ -112,7 +120,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         SizedBox(height: 12),
                         SizedBox(
-                          height: 50,
+                          height: 70,
                           child: TextFormField(
                             decoration: InputDecoration(
                               labelText: 'Password',
@@ -123,7 +131,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             obscureText: true,
                             validator: (value) {
                               if (value == null || value.trim().length < 6) {
-                                return 'Enter at list 4 characters';
+                                return 'Enter at list 6 characters';
                               }
                               return null;
                             },
